@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <video id="video" autoplay playsinline></video>
+  </body>
+  <script type="module">
+    (async () => {
+      const socket = new WebSocket("ws://localhost:8080");
+
+      const video = document.getElementById("video");
+      const pc = new RTCPeerConnection();
+      const offer = await pc.createOffer();
+      //   console.log("Offer:", offer.sdp);
+      await pc.setLocalDescription(offer);
+      socket.onopen = () => {
+        socket.send(JSON.stringify({ type: "offer", sdp: offer.sdp }));
+      };
+
+      // Request access to the user's camera
+      navigator.mediaDevices
+        .getUserMedia({ video: true, audio: true })
+        .then((stream) => {
+          // Set the video source to the camera stream
+          video.srcObject = stream;
+          // Add tracks to the RTCPeerConnection
+          stream.getTracks().forEach((track) => pc.addTrack(track, stream));
+        })
+        .catch((error) => {
+          console.error("Error accessing camera:", error);
+        });
+    })();
+  </script>
+</html>
