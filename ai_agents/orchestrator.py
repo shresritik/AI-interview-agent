@@ -1,7 +1,12 @@
 import json
 from interview_state import InterviewState
 from llm import llm
-from schemas import InterviewTurn, ResumeResponse, ConversationResponse, ReportResponse
+from schemas import (
+    InterviewTurn,
+    ResumeResponse,
+    ConversationResponse,
+    ReportResponse,
+)
 from prompts import RESUME_PROMPT, CONVERSATION_PROMPT, REPORT_PROMPT
 
 
@@ -25,8 +30,7 @@ class InterviewOrchestrator:
     def process_answer(self, answer):
 
         question = self.current_question()
-        history_json = json.dumps([turn.model_dump()
-                                  for turn in self.state.history])
+        history_json = json.dumps([turn.model_dump() for turn in self.state.history])
 
         result = llm.generate(
             [
@@ -57,8 +61,7 @@ class InterviewOrchestrator:
                 )
 
     def generate_report(self):
-        history_json = json.dumps([turn.model_dump()
-                                  for turn in self.state.history])
+        history_json = json.dumps([turn.model_dump() for turn in self.state.history])
 
         response = llm.generate(
             [history_json, REPORT_PROMPT], response_schema=ReportResponse

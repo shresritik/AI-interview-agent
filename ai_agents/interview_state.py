@@ -5,7 +5,6 @@ from schemas import InterviewTurn
 
 @dataclass
 class InterviewState:
-
     profile: dict = field(default_factory=dict)
 
     plan: dict = field(default_factory=dict)

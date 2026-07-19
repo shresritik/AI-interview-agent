@@ -10,8 +10,7 @@ orchestrator = InterviewOrchestrator()
 
 resume = client.files.upload(file=pathlib.Path("./files/Profile.pdf"))
 
-resume_document = {"file_data": {
-    "mime_type": resume.mime_type, "file_uri": resume.uri}}
+resume_document = {"file_data": {"mime_type": resume.mime_type, "file_uri": resume.uri}}
 
 orchestrator.prepare(resume_document)
 
