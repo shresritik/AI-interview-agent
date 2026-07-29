@@ -1,0 +1,84 @@
+# Junior Web Developer
+
+## Job Summary
+
+A motivated and detail-oriented Junior Web Developer with hands-on experience in developing modern, responsive, and scalable web applications. Proficient in front-end technologies including HTML, CSS, JavaScript, React, and Next.js, with practical exposure to backend frameworks such as Node.js, Django, and Flask. Passionate about creating intuitive user experiences, writing clean and maintainable code, and continuously learning new technologies. Possesses a growing interest in Artificial Intelligence and enjoys integrating modern web technologies with AI-driven solutions.
+
+## Key Responsibilities
+
+* Develop responsive and user-friendly web applications using HTML, CSS, JavaScript, React, and Next.js.
+* Collaborate with designers, backend developers, and product teams to implement new features and improve existing applications.
+* Build reusable UI components and maintain scalable frontend architectures.
+* Integrate RESTful APIs and manage application state effectively.
+* Debug, test, and optimize applications to ensure high performance and reliability.
+* Participate in code reviews and follow software engineering best practices.
+* Implement secure authentication and authorization mechanisms, including OAuth.
+* Manage application state using modern state management libraries such as Zustand.
+* Work with version control systems (Git) and participate in collaborative development workflows.
+* Contribute to Agile development processes, including sprint planning, daily stand-ups, and retrospectives.
+* Research and adopt emerging web technologies and AI tools to enhance development efficiency.
+
+## Technical Skills
+
+### Frontend
+
+* HTML5
+* CSS3
+* JavaScript (ES6+)
+* React.js
+* Next.js
+* Responsive Web Design
+* Bootstrap
+* Tailwind CSS
+* Material UI
+
+### Backend
+
+* Node.js
+* Express.js
+* Django
+* Flask
+
+### Databases
+
+* MongoDB
+* PostgreSQL
+* MySQL (basic)
+
+### Authentication & State Management
+
+* OAuth
+* Zustand
+
+### Tools & Technologies
+
+* Git & GitHub
+* REST APIs
+* npm
+* Vite
+* Postman
+
+### Additional Knowledge
+
+* Artificial Intelligence fundamentals
+* Machine Learning basics
+* Neural Networks
+* Python
+
+## Professional Experience
+
+* Developed and maintained production-grade web applications in a collaborative software engineering environment.
+* Built responsive user interfaces following modern frontend development standards.
+* Worked closely with cross-functional teams to deliver high-quality software solutions.
+* Participated in feature implementation, bug fixing, testing, and application optimization.
+* Applied software engineering best practices including version control, code reviews, and Agile methodologies.
+
+## Soft Skills
+
+* Strong problem-solving ability
+* Excellent teamwork and communication
+* Fast learner with a growth mindset
+* Adaptable to new technologies
+* Attention to detail
+* Time management and organizational skills
+* Commitment to writing clean, maintainable code

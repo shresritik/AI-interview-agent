@@ -44,7 +44,7 @@ def transcribe(audio):
         print(segment)
         text += segment.text
 
-    print("Candidate:", text)
+    return text
 
 
 def has_speech(audio):

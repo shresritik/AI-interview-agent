@@ -1,40 +1,115 @@
 import asyncio
+import pathlib
+import sys
 
+sys.path.append(str(pathlib.Path(__file__).resolve().parents[1]))
+
+from ai_agents.orchestrator import InterviewOrchestrator
 from aiortc import RTCPeerConnection, RTCSessionDescription
 import json
+from google import genai
+
 from aiortc.sdp import candidate_from_sdp
 from process_audio import convert_audio, has_speech, transcribe
 import numpy as np
 from fastapi import FastAPI, WebSocket
 
 app = FastAPI()
+client = genai.Client()
 
 
 @app.websocket("/ws")
 async def websocket_endpoint(websocket: WebSocket):
     await websocket.accept()
     pc = RTCPeerConnection()
+    orchestrator = InterviewOrchestrator()
+
+    resume = client.files.upload(file=pathlib.Path("./files/Profile.pdf"))
+
+    resume_document = {
+        "file_data": {
+            "mime_type": resume.mime_type,
+            "file_uri": resume.uri,
+        }
+    }
+
+    orchestrator.prepare(resume_document)
+    question = orchestrator.current_question()
+
+    if not question:
+        await websocket.send_json(
+            {
+                "type": "final-report",
+                "report": orchestrator.generate_report().model_dump(),
+            }
+        )
+        return
+
+    await websocket.send_json({"type": "question", "text": question})
 
     @pc.on("track")
     async def on_track(track):
 
         if track.kind == "audio":
-            audio_buffer = []
+            speech_buffer = []
+            silence_ms = 0
 
             while True:
                 frame = await track.recv()
                 audio = convert_audio(frame)
 
-                audio_buffer.extend(audio)
+                if has_speech(audio):
+                    speech_buffer.extend(audio)
+                    silence_ms = 0
 
-                # roughly 3 seconds audio
-                if len(audio_buffer) > 16000 * 3:
-                    audio_np = np.array(audio_buffer)
+                else:
+                    if len(speech_buffer) > 0:
+                        silence_ms += 20  # Assuming FRAME_MS is 20ms per frame
 
-                    if has_speech(audio_np):
-                        await asyncio.to_thread(transcribe, audio_np)
+                if silence_ms >= 1000:
+                    audio_np = np.array(speech_buffer)
 
-                    audio_buffer.clear()
+                    text = await asyncio.to_thread(transcribe, audio_np)
+
+                    speech_buffer.clear()
+                    silence_ms = 0
+                    answer = text.strip()
+
+                    if answer:
+                        orchestrator.process_answer(answer)
+
+                        await websocket.send_json(
+                            {
+                                "type": "transcription",
+                                "text": answer,
+                            }
+                        )
+
+                        if orchestrator.state.interview_complete:
+                            await websocket.send_json(
+                                {
+                                    "type": "final-report",
+                                    "report": orchestrator.generate_report().model_dump(),
+                                }
+                            )
+                            break
+
+                        next_question = orchestrator.current_question()
+                        if not next_question:
+                            await websocket.send_json(
+                                {
+                                    "type": "final-report",
+                                    "report": orchestrator.generate_report().model_dump(),
+                                }
+                            )
+                            break
+
+                        await websocket.send_json(
+                            {
+                                "type": "question",
+                                "text": next_question,
+                            }
+                        )
 
     while True:
         data = json.loads(await websocket.receive_text())

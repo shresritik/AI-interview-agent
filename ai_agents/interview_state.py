@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 
-from schemas import InterviewTurn
+from ai_agents.schemas import InterviewTurn
 
 
 @dataclass

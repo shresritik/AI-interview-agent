@@ -1,13 +1,13 @@
 import json
-from interview_state import InterviewState
-from llm import llm
-from schemas import (
+from ai_agents.interview_state import InterviewState
+from ai_agents.llm import llm
+from ai_agents.schemas import (
     InterviewTurn,
     ResumeResponse,
     ConversationResponse,
     ReportResponse,
 )
-from prompts import RESUME_PROMPT, CONVERSATION_PROMPT, REPORT_PROMPT
+from ai_agents.prompts import RESUME_PROMPT, CONVERSATION_PROMPT, REPORT_PROMPT
 
 
 class InterviewOrchestrator:
@@ -24,8 +24,12 @@ class InterviewOrchestrator:
         self.state.plan = response.plan
 
     def current_question(self):
+        questions = self.state.plan.questions
+        if self.state.current_question >= len(questions):
+            self.state.interview_complete = True
+            return None
 
-        return self.state.plan.questions[self.state.current_question]
+        return questions[self.state.current_question]
 
     def process_answer(self, answer):
 
@@ -59,6 +63,9 @@ class InterviewOrchestrator:
                 self.state.plan.questions.insert(
                     self.state.current_question, result.next_question
                 )
+            elif self.state.current_question >= len(self.state.plan.questions):
+                # Planned questions are exhausted, so mark the interview as complete.
+                self.state.interview_complete = True
 
     def generate_report(self):
         history_json = json.dumps([turn.model_dump() for turn in self.state.history])

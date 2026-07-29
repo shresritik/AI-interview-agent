@@ -1,10 +1,14 @@
-import { useRef, useEffect } from "react";
 import "./App.css";
+import { useRef, useEffect, useState } from "react";
+import TextToSpeechPlayer from "./TextToSpeechPlayer";
 
 function App() {
   const localVideoRef = useRef(null);
   const peerConnection = useRef(null);
   const socketRef = useRef();
+  const [question, setQuestion] = useState("");
+  const [subtitle, setSubtitle] = useState("");
+  const [report, setReport] = useState("");
 
   useEffect(() => {
     const socket = new WebSocket("ws://localhost:8000/ws");
@@ -63,6 +67,16 @@ function App() {
           // pendingCandidates.length = 0;
         }
 
+        if (data.type === "question") {
+          setQuestion(data.text);
+        }
+        if (data.type === "transcription") {
+          setSubtitle(data.text);
+        }
+        if (data.type === "final-report") {
+          setReport(data.text);
+        }
+
         // if (data.type === "ice-candidate") {
         //   const candidate = data.candidate;
 
@@ -102,6 +116,16 @@ function App() {
   return (
     <>
       <video ref={localVideoRef} autoPlay playsInline muted />
+      <div style={{ marginTop: "20px", color: "white" }}>
+        Subtitle: {subtitle}
+      </div>
+      <div style={{ marginTop: "20px", color: "white" }}>
+        Question: {question}
+        <TextToSpeechPlayer text={question} />
+      </div>
+      <div style={{ marginTop: "20px", color: "white" }}>
+        Final Report: {report}
+      </div>
     </>
   );
 }
