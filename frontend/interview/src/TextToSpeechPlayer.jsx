@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useTextToSpeech } from "./useTextToSpeech";
+import { useTextToSpeech } from "../hooks/useTextToSpeech";
 
 const TextToSpeechPlayer = ({ text }) => {
   const [selectedVoice, setSelectedVoice] = useState("Google US English");
