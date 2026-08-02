@@ -1,4 +1,7 @@
-function AIInterviewStage({ roomId }) {
+import { useEffect, useRef, useState } from "react";
+import TextToSpeechPlayer from "./TextToSpeechPlayer";
+
+export default function AIInterviewStage({ roomId }) {
   const localVideoRef = useRef(null);
   const peerConnection = useRef(null);
   const socketRef = useRef();

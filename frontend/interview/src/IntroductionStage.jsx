@@ -1,4 +1,7 @@
-function IntroductionStage({ roomId, role, onRoomStateChange }) {
+import { useEffect } from "react";
+import useWebRTC from "../hooks/useWebRTC";
+
+export default function IntroductionStage({ roomId, role, onRoomStateChange }) {
   const {
     localVideoRef,
     remoteVideoRef,
